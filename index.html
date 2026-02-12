@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مارکت‌پلیس مدرن | طرح توسعه‌پذیر</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* پالت رنگی: ترکیب اعتماد (آبی) و لوکس بودن (طلایی) با خنثی */
+            --primary: #ef394e;        /* رنگ اکشن (مثل دیجی‌کالا/آمازون) */
+            --tech-dark: #24292e;      /* رنگ هدر و بخش‌های فنی */
+            --glass-gold: #cfb18c;     /* رنگ اکسنت برای بخش عینک */
+            --bg-body: #f5f5f5;
+            --bg-white: #ffffff;
+            --border-color: #e0e0e0;
+            --text-main: #333;
+            --text-light: #777;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --container-xl: 1440px;    /* عرض زیاد برای حس مارکت‌پلیس */
+            --font-main: 'Vazirmatn', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        .container {
+            max-width: var(--container-xl);
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* --- HEADER (3-Layer Marketplace Style) --- */
+        /* لایه ۱: نوار بالا (Top Bar) */
+        .top-bar {
+            background: #f0f0f1;
+            font-size: 0.75rem;
+            padding: 5px 0;
+            color: #666;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        .top-bar .container { display: flex; justify-content: space-between; }
+
+        /* لایه ۲: مین هدر (Search & Logo) */
+        .main-header {
+            background: var(--bg-white);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .header-grid {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--tech-dark);
+            white-space: nowrap;
+        }
+
+        /* سرچ باکس حرفه‌ای */
+        .search-container {
+            flex-grow: 1;
+            position: relative;
+        }
+
+        .search-input-group {
+            display: flex;
+            background: #f0f0f0;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: 0.3s;
+        }
+
+        .search-input-group:focus-within {
+            border-color: var(--primary);
+            background: #fff;
+        }
+
+        .search-input {
+            flex-grow: 1;
+            border: none;
+            background: transparent;
+            padding: 12px 20px;
+            font-family: var(--font-main);
+            font-size: 0.95rem;
+        }
+
+        .search-btn {
+            background: transparent;
+            border: none;
+            padding: 0 20px;
+            cursor: pointer;
+            color: #555;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+        
+        .action-btn.login { border: 1px solid #ddd; }
+        .action-btn.cart { background: var(--primary); color: white; }
+
+        /* لایه ۳: نوار منو (Navigation) */
+        .nav-bar {
+            background: var(--tech-dark);
+            color: white;
+            padding: 0;
+        }
+
+        .nav-list {
+            display: flex;
+            gap: 0;
+        }
+
+        .nav-item {
+            padding: 12px 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            border-left: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-item:first-child { font-weight: 900; background: rgba(255,255,255,0.1); }
+        .nav-item:hover { background: rgba(255,255,255,0.15); }
+
+        /* --- HERO GRID (Slider + Banners) --- */
+        /* استایل کلاسیک فروشگاه‌های بزرگ: اسلایدر وسط، بنرها کنار */
+        .hero-section {
+            padding: 20px 0;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 2.5fr 1fr; /* تقسیم فضا */
+            gap: 20px;
+            height: 400px;
+        }
+
+        .main-slider {
+            background: #ddd;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .main-slider img { width: 100%; height: 100%; object-fit: cover; }
+
+        .side-banners {
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .banner-box {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .banner-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.3s; }
+        .banner-box:hover img { transform: scale(1.05); }
+
+        /* --- CATEGORY CIRCLES (Insta-Story Style) --- */
+        .categories-strip {
+            padding: 20px 0;
+            background: white;
+            margin-bottom: 30px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .cat-flex {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            overflow-x: auto;
+            padding: 10px;
+        }
+
+        .cat-circle-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            min-width: 80px;
+            cursor: pointer;
+        }
+
+        .cat-circle-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #f9f9f9;
+            padding: 15px; /* حاشیه برای آیکون داخل */
+            border: 2px solid transparent;
+            transition: 0.3s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        
+        .cat-circle-img img { width: 100%; }
+
+        .cat-circle-item:hover .cat-circle-img {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .cat-circle-name {
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        /* --- PRODUCT SLIDERS (Horizontal Rails) --- */
+        /* اسلایدر پیشنهاد شگفت‌انگیز */
+        .flash-deals-section {
+            background: #ef394e;
+            padding: 20px;
+            border-radius: var(--radius-md);
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            overflow: hidden;
+        }
+
+        .deal-sidebar {
+            width: 200px;
+            text-align: center;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .deal-timer {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-top: 10px;
+            background: rgba(0,0,0,0.2);
+            padding: 5px;
+            border-radius: 8px;
+        }
+
+        .deal-products-container {
+            flex-grow: 1;
+            overflow-x: auto;
+            display: flex;
+            gap: 15px;
+            padding-bottom: 10px;
+            scrollbar-width: thin;
+            scrollbar-color: white rgba(255,255,255,0.2);
+        }
+
+        .product-card-mini {
+            background: white;
+            min-width: 180px;
+            border-radius: var(--radius-sm);
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+        }
+
+        .product-card-mini img {
+            height: 140px;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+        }
+
+        .price-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: auto;
+        }
+
+        .price-new { font-weight: 900; font-size: 1rem; }
+        .price-old { text-decoration: line-through; color: #aaa; font-size: 0.8rem; }
+        .discount-badge {
+            background: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        /* --- STANDARD SECTIONS --- */
+        .section-box {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+
+        .box-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .box-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .box-title::before {
+            content: '';
+            display: block;
+            width: 8px;
+            height: 25px;
+            background: var(--tech-dark);
+            border-radius: 4px;
+        }
+
+        /* گرید محصولات معمولی */
+        .standard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .std-card {
+            border: 1px solid #eee;
+            border-radius: var(--radius-sm);
+            padding: 15px;
+            transition: 0.3s;
+        }
+
+        .std-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .std-card img { height: 160px; object-fit: contain; margin: 0 auto 10px; }
+        .std-card h3 { font-size: 0.95rem; margin-bottom: 10px; line-height: 1.5; color: #444; height: 42px; overflow: hidden; }
+        
+        /* --- DUAL BANNERS (Promotion) --- */
+        .dual-banners {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .promo-img {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        /* --- FOOTER (Seo Friendly) --- */
+        footer {
+            background: white;
+            border-top: 1px solid #ddd;
+            margin-top: 60px;
+            padding-top: 50px;
+        }
+
+        .footer-features {
+            display: flex;
+            justify-content: space-around;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+        }
+
+        .f-feat-item span { display: block; font-size: 2rem; margin-bottom: 10px; }
+        .f-feat-item h4 { font-size: 0.9rem; }
+
+        .footer-links-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            padding: 50px 0;
+        }
+        
+        .footer-links-grid h4 { margin-bottom: 20px; font-weight: 800; }
+        .footer-links-grid ul li { margin-bottom: 10px; color: #666; font-size: 0.9rem; }
+        .footer-links-grid ul li a:hover { color: var(--primary); }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-grid { grid-template-columns: 1fr; height: auto; }
+            .side-banners { display: none; } /* مخفی کردن بنرها در تبلت */
+            .nav-list { display: none; } /* منو همبرگری باید اضافه شود */
+        }
+        
+        @media (max-width: 768px) {
+            .flash-deals-section { flex-direction: column; }
+            .deal-sidebar { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+            .deal-products-container { width: 100%; }
+            .dual-banners { grid-template-columns: 1fr; }
+            .footer-links-grid { grid-template-columns: 1fr 1fr; }
+            .header-grid { flex-wrap: wrap; gap: 15px; }
+            .search-container { order: 3; width: 100%; }
+            .logo { flex-grow: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <span>تضمین بهترین قیمت بازار</span>
+            <div>
+                <a href="#" style="margin-left:15px">پشتیبانی</a>
+                <a href="#">فروشنده شوید</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-grid">
+                <!-- Logo -->
+                <a href="#" class="logo">Kala<span style="color:var(--primary)">Market</span></a>
+
+                <!-- Search -->
+                <div class="search-container">
+                    <div class="search-input-group">
+                        <input type="text" class="search-input" placeholder="جستجو در بین هزاران محصول (عینک، قاب، هدفون...)">
+                        <button class="search-btn">🔍</button>
+                    </div>
+                </div>
+
+                <!-- User Actions -->
+                <div class="user-actions">
+                    <a href="#" class="action-btn login">
+                        👤 ورود | ثبت‌نام
+                    </a>
+                    <a href="#" class="action-btn cart">
+                        🛒 سبد خرید
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Menu -->
+    <nav class="nav-bar">
+        <div class="container">
+            <ul class="nav-list">
+                <li class="nav-item">دسته‌بندی کالاها ▾</li>
+                <li class="nav-item">کالای دیجیتال</li>
+                <li class="nav-item">مد و عینک</li>
+                <li class="nav-item">پیشنهادات شگفت‌انگیز</li>
+                <li class="nav-item">سوالی دارید؟</li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Slider + Banners) -->
+    <div class="container hero-section">
+        <div class="hero-grid">
+            <!-- Main Slider -->
+            <div class="main-slider">
+                <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Main Banner">
+                <div style="position:absolute; bottom:40px; right:40px; color:white; text-shadow:0 2px 10px rgba(0,0,0,0.5);">
+                    <h2 style="font-size:2.5rem; margin-bottom:10px;">جشنواره تکنولوژی و استایل</h2>
+                    <p>تخفیف‌های ویژه روی ست‌های ترکیبی</p>
+                </div>
+            </div>
+
+            <!-- Side Banners -->
+            <div class="side-banners">
+                <div class="banner-box">
+                    <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Banner 1">
+                </div>
+                <div class="banner-box">
+                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Banner 2">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categories Strip (Insta-Style) -->
+    <div class="container">
+        <div class="categories-strip">
+            <div class="cat-flex">
+                <div class="cat-circle-item">
+                    <div class="cat-circle-img"><img src="https://cdn-icons-png.flaticon.com/512/186/186239.png" alt="Icon"></div>
+                    <span class="cat-circle-name">موبایل</span>
+                </div>
+                <div class="cat-circle-item">
+                    <div class="cat-circle-img"><img src="https://cdn-icons-png.flaticon.com/512/640/640149.png" alt="Icon"></div>
+                    <span class="cat-circle-name">عینک آفتابی</span>
+                </div>
+                <div class="cat-circle-item">
+                    <div class="cat-circle-img"><img src="https://cdn-icons-png.flaticon.com/512/900/900263.png" alt="Icon"></div>
+                    <span class="cat-circle-name">هدفون</span>
+                </div>
+                <div class="cat-circle-item">
+                    <div class="cat-circle-img"><img src="https://cdn-icons-png.flaticon.com/512/4439/4439948.png" alt="Icon"></div>
+                    <span class="cat-circle-name">ساعت</span>
+                </div>
+                <div class="cat-circle-item">
+                    <div class="cat-circle-img"><img src="https://cdn-icons-png.flaticon.com/512/2887/2887295.png" alt="Icon"></div>
+                    <span class="cat-circle-name">لنز طبی</span>
+                </div>
+                <div class="cat-circle-item">
+                    <div class="cat-circle-img"><img src="https://cdn-icons-png.flaticon.com/512/900/900618.png" alt="Icon"></div>
+                    <span class="cat-circle-name">شارژر</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flash Deals Section -->
+    <div class="container">
+        <div class="flash-deals-section">
+            <div class="deal-sidebar">
+                <img src="https://www.svgrepo.com/show/305886/box-open.svg" style="width:60px; margin:0 auto; filter: invert(1);">
+                <h2 style="margin:10px 0;">پیشنهاد<br>شگفت‌انگیز</h2>
+                <div class="deal-timer">08 : 45 : 12</div>
+                <a href="#" style="display:block; margin-top:20px; font-size:0.9rem; text-decoration:underline;">مشاهده همه ></a>
+            </div>
+
+            <div class="deal-products-container">
+                <!-- Deal Item 1 -->
+                <div class="product-card-mini">
+                    <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Product">
+                    <h3 style="font-size:0.85rem;">هدفون سونی مدل WH-1000</h3>
+                    <div class="price-area">
+                        <div class="discount-badge">20%</div>
+                        <div style="text-align:left;">
+                            <div class="price-new">۲,۴۰۰,۰۰۰</div>
+                            <div class="price-old">۳,۰۰۰,۰۰۰</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Deal Item 2 -->
+                <div class="product-card-mini">
+                    <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Product">
+                    <h3 style="font-size:0.85rem;">عینک آفتابی ری‌بن</h3>
+                    <div class="price-area">
+                        <div class="discount-badge">15%</div>
+                        <div style="text-align:left;">
+                            <div class="price-new">۴,۲۰۰,۰۰۰</div>
+                            <div class="price-old">۵,۰۰۰,۰۰۰</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deal Item 3 -->
+                <div class="product-card-mini">
+                    <img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Product">
+                    <h3 style="font-size:0.85rem;">پاوربانک انکر ۲۰۰۰۰</h3>
+                    <div class="price-area">
+                        <div class="discount-badge">10%</div>
+                        <div style="text-align:left;">
+                            <div class="price-new">۱,۱۰۰,۰۰۰</div>
+                            <div class="price-old">۱,۲۰۰,۰۰۰</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deal Item 4 -->
+                <div class="product-card-mini">
+                    <img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Product">
+                    <h3 style="font-size:0.85rem;">فریم طبی فلزی</h3>
+                    <div class="price-area">
+                        <div class="discount-badge">30%</div>
+                        <div style="text-align:left;">
+                            <div class="price-new">۸۰۰,۰۰۰</div>
+                            <div class="price-old">۱,۲۰۰,۰۰۰</div>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Deal Item 5 -->
+                 <div class="product-card-mini">
+                    <img src="https://images.unsplash.com/photo-1603351154351-5cf1351962dd?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Product">
+                    <h3 style="font-size:0.85rem;">دسته بازی ایکس باکس</h3>
+                    <div class="price-area">
+                        <div class="discount-badge">5%</div>
+                        <div style="text-align:left;">
+                            <div class="price-new">۲,۸۵۰,۰۰۰</div>
+                            <div class="price-old">۳,۰۰۰,۰۰۰</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Promo Banners -->
+    <div class="container dual-banners">
+        <div class="promo-img">
+            <img src="https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Promo 1">
+        </div>
+        <div class="promo-img">
+            <img src="https://images.unsplash.com/photo-1531297461136-82lw8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Promo 2">
+        </div>
+    </div>
+
+    <!-- Tech Products Row -->
+    <div class="container section-box">
+        <div class="box-header">
+            <div class="box-title">جدیدترین‌های تکنولوژی</div>
+            <a href="#" style="color:#0066cc; font-size:0.9rem;">مشاهده همه</a>
+        </div>
+        <div class="standard-grid">
+            <div class="std-card">
+                <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Item">
+                <h3>ساعت هوشمند اپل واچ سری ۸ آلومینیوم</h3>
+                <div style="font-weight:900;">۱۵,۴۰۰,۰۰۰ تومان</div>
+            </div>
+            <div class="std-card">
+                <img src="https://images.unsplash.com/photo-1617005082133-548c4dd27f35?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Item">
+                <h3>قاب محافظ نیلکین مدل CamShield</h3>
+                <div style="font-weight:900;">۴۵۰,۰۰۰ تومان</div>
+            </div>
+            <div class="std-card">
+                <img src="https://images.unsplash.com/photo-1585298723682-7115561c51b7?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Item">
+                <h3>هندزفری بلوتوثی هایلو مدل W1</h3>
+                <div style="font-weight:900;">۹۸۰,۰۰۰ تومان</div>
+            </div>
+            <div class="std-card">
+                <img src="https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Item">
+                <h3>هدفون بی سیم جی بی ال مدل Tune 510</h3>
+                <div style="font-weight:900;">۲,۱۰۰,۰۰۰ تومان</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fashion Products Row -->
+    <div class="container section-box">
+        <div class="box-header">
+            <div class="box-title" style="color:#9e7f4c">کالکشن عینک‌ها</div>
+            <a href="#" style="color:#9e7f4c; font-size:0.9rem;">مشاهده همه</a>
+        </div>
+        <div class="standard-grid">
+            <div class="std-card">
+                <img src="https://images.unsplash.com/photo-1577803645773-f96470509666?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Item">
+                <h3>فریم طبی گرد تام فورد - قهوه ای</h3>
+                <div style="font-weight:900;">۵,۴۰۰,۰۰۰ تومان</div>
+            </div>
+            <div class="std-card">
+                <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Item">
+                <h3>عینک آفتابی پلیس مدل خلبانی</h3>
+                <div style="font-weight:900;">۳,۲۰۰,۰۰۰ تومان</div>
+            </div>
+            <div class="std-card">
+                <img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Item">
+                <h3>عینک مطالعه کائوچویی مات</h3>
+                <div style="font-weight:900;">۸۵۰,۰۰۰ تومان</div>
+            </div>
+            <div class="std-card">
+                <img src="https://images.unsplash.com/photo-1509695507497-903c140c43b0?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Item">
+                <h3>عینک آفتابی زنانه گوچی اورجینال</h3>
+                <div style="font-weight:900;">۱۲,۰۰۰,۰۰۰ تومان</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Massive Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-features">
+                <div class="f-feat-item">
+                    <span>📦</span>
+                    <h4>تحویل اکسپرس</h4>
+                </div>
+                <div class="f-feat-item">
+                    <span>💳</span>
+                    <h4>پرداخت در محل</h4>
+                </div>
+                <div class="f-feat-item">
+                    <span>📅</span>
+                    <h4>۷ روز ضمانت بازگشت</h4>
+                </div>
+                <div class="f-feat-item">
+                    <span>🛡️</span>
+                    <h4>ضمانت اصل بودن کالا</h4>
+                </div>
+            </div>
+
+            <div class="footer-links-grid">
+                <div>
+                    <h4>با [نام برند]</h4>
+                    <ul>
+                        <li><a href="#">اتاق خبر</a></li>
+                        <li><a href="#">فروش در سایت</a></li>
+                        <li><a href="#">فرصت‌های شغلی</a></li>
+                        <li><a href="#">تماس با ما</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>خدمات مشتریان</h4>
+                    <ul>
+                        <li><a href="#">پاسخ به پرسش‌های متداول</a></li>
+                        <li><a href="#">رویه‌های بازگرداندن کالا</a></li>
+                        <li><a href="#">شرایط استفاده</a></li>
+                        <li><a href="#">حریم خصوصی</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>راهنمای خرید</h4>
+                    <ul>
+                        <li><a href="#">نحوه ثبت سفارش</a></li>
+                        <li><a href="#">رویه ارسال سفارش</a></li>
+                        <li><a href="#">شیوه‌های پرداخت</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>همراه ما باشید!</h4>
+                    <p style="font-size:0.8rem; color:#666; margin-bottom:15px;">با ثبت ایمیل، از جدیدترین تخفیف‌ها باخبر شوید.</p>
+                    <div style="display:flex; gap:5px;">
+                        <input type="text" placeholder="ایمیل شما" style="padding:10px; border:1px solid #ddd; border-radius:8px; width:70%;">
+                        <button style="background:#ddd; border:none; border-radius:8px; padding:0 15px;">ثبت</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align:center; padding-bottom:30px; font-size:0.8rem; color:#888;">
+                استفاده از مطالب فروشگاه اینترنتی [نام برند] فقط برای مقاصد غیرتجاری و با ذکر منبع بلامانع است. کلیه حقوق این سایت متعلق به [نام برند] می‌باشد.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
